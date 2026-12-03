@@ -2120,80 +2120,80 @@ section[id],
 
 .motion-box {
   position: absolute;
-  width: 28px;
+  width: 32px;
   height: 28px;
   background-color: #111111;
-  border-radius: 0;
-  /* 45도 회전된 사각형 형태 (다이아몬드) */
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  /* 기하학적 삼각형 형태 */
   transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1),
     opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform, opacity;
 }
 
-/* Step 1 (맨 처음: 중앙에 1개의 45도 회전된 네모만 보임) */
+/* Step 1 (맨 처음: 중앙에 1개의 삼각형만 보임) */
 .motion-boxes-container.step-1 .b1 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 1;
 }
 
 .motion-boxes-container.step-1 .b2 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
 .motion-boxes-container.step-1 .b3 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
 .motion-boxes-container.step-1 .b4 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
 .motion-boxes-container.step-1 .b5 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
 .motion-boxes-container.step-1 .b6 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
-/* Step 2 (1개에서 가로 4개로 쫙! 시원하게 퍼지는 인터랙션 - 45도 회전) */
+/* Step 2 (1개에서 가로 4개로 쫙! 시원하게 퍼지는 인터랙션) */
 .motion-boxes-container.step-2 .b1 {
-  transform: translate(-114px, 0) rotate(45deg);
+  transform: translate(-114px, 0);
   opacity: 1;
 }
 
 .motion-boxes-container.step-2 .b2 {
-  transform: translate(-38px, 0) rotate(45deg);
+  transform: translate(-38px, 0);
   opacity: 1;
 }
 
 .motion-boxes-container.step-2 .b3 {
-  transform: translate(38px, 0) rotate(45deg);
+  transform: translate(38px, 0);
   opacity: 1;
 }
 
 .motion-boxes-container.step-2 .b4 {
-  transform: translate(114px, 0) rotate(45deg);
+  transform: translate(114px, 0);
   opacity: 1;
 }
 
 .motion-boxes-container.step-2 .b5 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
 .motion-boxes-container.step-2 .b6 {
-  transform: translate(0, 0) rotate(45deg);
+  transform: translate(0, 0);
   opacity: 0;
 }
 
 /* 
-  Step 3 (사용자 첨부 이미지 배열: 6개 네모가 불규칙한 높낮이로 리듬감 있게 배치 - 45도 회전)
+  Step 3 (6개 삼각형이 불규칙한 높낮이로 리듬감 있게 배치)
   [b1: 좌측 중간(-148px, 0)]
   [b2: 높은 상단(-50px, -70px)]
   [b3: 중간(-6px, -16px)]
@@ -2202,99 +2202,99 @@ section[id],
   [b6: 우측 하단(154px, 28px)]
 */
 .motion-boxes-container.step-3 .b1 {
-  transform: translate(-148px, 0px) rotate(45deg);
+  transform: translate(-148px, 0px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-3 .b2 {
-  transform: translate(-50px, -70px) rotate(45deg);
+  transform: translate(-50px, -70px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-3 .b3 {
-  transform: translate(-6px, -16px) rotate(45deg);
+  transform: translate(-6px, -16px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-3 .b4 {
-  transform: translate(44px, 55px) rotate(45deg);
+  transform: translate(44px, 55px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-3 .b5 {
-  transform: translate(98px, -55px) rotate(45deg);
+  transform: translate(98px, -55px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-3 .b6 {
-  transform: translate(154px, 28px) rotate(45deg);
+  transform: translate(154px, 28px);
   opacity: 1;
 }
 
 /* 
-  Step 4 (위아래로 출렁이며 교차 이동하는 모션 Wave 1 - 45도 회전)
-  - 높았던 네모들은 아래로 내려오고, 낮았던 네모들은 위로 교차 이동
+  Step 4 (위아래로 출렁이며 교차 이동하는 모션 Wave 1 - 일부 삼각형 180도 회전 교차)
+  - 높았던 요소들은 아래로 내려오고, 낮았던 요소들은 위로 교차 이동
 */
 .motion-boxes-container.step-4 .b1 {
-  transform: translate(-148px, -50px) rotate(45deg);
+  transform: translate(-148px, -50px) rotate(180deg);
   opacity: 1;
 }
 
 .motion-boxes-container.step-4 .b2 {
-  transform: translate(-50px, 16px) rotate(45deg);
+  transform: translate(-50px, 16px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-4 .b3 {
-  transform: translate(-6px, -60px) rotate(45deg);
+  transform: translate(-6px, -60px) rotate(180deg);
   opacity: 1;
 }
 
 .motion-boxes-container.step-4 .b4 {
-  transform: translate(44px, -16px) rotate(45deg);
+  transform: translate(44px, -16px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-4 .b5 {
-  transform: translate(98px, 38px) rotate(45deg);
+  transform: translate(98px, 38px) rotate(180deg);
   opacity: 1;
 }
 
 .motion-boxes-container.step-4 .b6 {
-  transform: translate(154px, -38px) rotate(45deg);
+  transform: translate(154px, -38px);
   opacity: 1;
 }
 
 /* 
-  Step 5 (위아래로 반대 교차하며 역동적으로 파동 치는 모션 Wave 2 - 45도 회전)
+  Step 5 (위아래로 반대 교차하며 역동적으로 파동 치는 모션 Wave 2)
 */
 .motion-boxes-container.step-5 .b1 {
-  transform: translate(-148px, 38px) rotate(45deg);
+  transform: translate(-148px, 38px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-5 .b2 {
-  transform: translate(-50px, -44px) rotate(45deg);
+  transform: translate(-50px, -44px) rotate(180deg);
   opacity: 1;
 }
 
 .motion-boxes-container.step-5 .b3 {
-  transform: translate(-6px, 50px) rotate(45deg);
+  transform: translate(-6px, 50px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-5 .b4 {
-  transform: translate(44px, -50px) rotate(45deg);
+  transform: translate(44px, -50px) rotate(180deg);
   opacity: 1;
 }
 
 .motion-boxes-container.step-5 .b5 {
-  transform: translate(98px, -22px) rotate(45deg);
+  transform: translate(98px, -22px);
   opacity: 1;
 }
 
 .motion-boxes-container.step-5 .b6 {
-  transform: translate(154px, 50px) rotate(45deg);
+  transform: translate(154px, 50px) rotate(180deg);
   opacity: 1;
 }
 
@@ -3399,7 +3399,7 @@ section[id],
   /* 여유로운 스크롤 체류 구간 */
   margin-top: 0;
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #ece4de 18%, #ece4de 70%, #ffffff 100%);
+  background: #ece4de;
   box-sizing: border-box;
 }
 
@@ -3651,7 +3651,7 @@ section[id],
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0 24px 280px 24px;
+  padding: 0 24px 255px 24px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -3740,7 +3740,7 @@ section[id],
   justify-content: center;
   align-items: flex-end;
   gap: 26px;
-  margin-top: -210px;
+  margin-top: -185px;
   position: relative;
   z-index: 5;
 }
@@ -3769,10 +3769,10 @@ section[id],
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 중앙 히어로 카드 (상장4) -> 가장 크게 위로 솟아오름 */
+/* 중앙 히어로 카드 (상장6) -> 가장 크게 위로 솟아오름 */
 .card-center-hero {
-  flex: 0 0 310px;
-  max-width: 310px;
+  flex: 0 0 265px;
+  max-width: 265px;
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
   z-index: 2;
 }
@@ -3797,7 +3797,11 @@ section[id],
   margin-top: 40px;
 }
 
-/* 하단 3단 그리드 (상장6, 상장7, 상장8) - 중앙 정렬 */
+.awards-row-4 + .awards-row-4 {
+  margin-top: 24px;
+}
+
+/* 하단 3단 그리드 - 중앙 정렬 */
 .awards-row-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3846,12 +3850,12 @@ section[id],
 
   .awards-hero-row {
     gap: 18px;
-    margin-top: -170px;
+    margin-top: -155px;
   }
 
   .card-center-hero {
-    flex: 0 0 270px;
-    max-width: 270px;
+    flex: 0 0 230px;
+    max-width: 230px;
   }
 
   .card-haccp1,
@@ -3908,11 +3912,11 @@ section[id],
     margin-top: -160px;
   }
 
-  /* 중앙 상장4를 정중앙에 배치 */
+  /* 중앙 상장6을 정중앙에 배치 */
   .card-center-hero {
     order: 0;
-    width: 78%;
-    max-width: 260px;
+    width: 70%;
+    max-width: 220px;
     flex: none;
   }
 
@@ -3931,6 +3935,10 @@ section[id],
     margin-top: 32px;
   }
 
+  .awards-row-4 + .awards-row-4 {
+    margin-top: 14px;
+  }
+
   .awards-row-3 {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
@@ -3941,7 +3949,7 @@ section[id],
 
 @media (max-width: 440px) {
   .card-center-hero {
-    width: 86%;
+    width: 76%;
   }
 
   .card-haccp1,
@@ -6214,10 +6222,10 @@ section[id],
 
   .card-center-hero {
     order: 0 !important;
-    /* 상장들 중 큰 상장(상장4)이 정확히 정중앙에 위치 */
-    flex: 0 0 120px !important;
-    width: 120px !important;
-    max-width: 120px !important;
+    /* 상장들 중 큰 상장(상장6)이 정확히 정중앙에 위치 */
+    flex: 0 0 106px !important;
+    width: 106px !important;
+    max-width: 106px !important;
     margin-bottom: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -6238,6 +6246,10 @@ section[id],
     gap: 5px !important;
     margin-top: 10px !important;
     width: 100% !important;
+  }
+
+  .awards-row-4 + .awards-row-4 {
+    margin-top: 6px !important;
   }
 
   /* 컴퓨터처럼 3단 그리드 유지 */
