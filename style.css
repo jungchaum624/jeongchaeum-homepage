@@ -1307,7 +1307,7 @@ section[id],
    한우고집쟁이 전용 프리미엄 다크 테마 섹션
 ========================================================= */
 #hanwooSection {
-  min-height: 140vh;
+  min-height: 320vh;
   background: #141414;
   color: #ffffff;
   position: relative;
@@ -1328,6 +1328,8 @@ section[id],
   padding: 16px 24px;
   box-sizing: border-box;
   overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 #hanwooSection .hanwoo-showcase-container {
@@ -4374,15 +4376,39 @@ section[id],
   text-anchor: middle;
 }
 
-/* 2025년 147.3억: 차분하고 은은한 물결 강조 원형 (Calm Ripple Wave) */
+/* 2025년 147.3억: 부드럽게 퍼지는 물결 강조 원형 (Smooth CSS Ripple Wave) */
 .chart-ripple-container {
   pointer-events: none;
 }
 
 .chart-ripple-wave {
-  fill: none;
+  fill: rgba(102, 86, 72, 0.08);
   stroke: #665648;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  transform-origin: 0 0;
+  opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
+  animation: chartRipplePulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.chart-ripple-wave.wave-2 {
+  animation-delay: -1.7s;
+}
+
+@keyframes chartRipplePulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
 }
 
 .chart-highlight-ring {
