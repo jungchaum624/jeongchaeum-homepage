@@ -3747,10 +3747,10 @@ section[id],
   z-index: 5;
 }
 
-/* 개별 상장/인증 카드 공통 (하얀 테두리 없이 순수 원본, 직각 border-radius 0) */
+/* 개별 상장/인증 카드 공통 (하얀 테두리 없이 순수 원본, 부드러운 둥근 모서리 적용) */
 .award-card {
   background-color: transparent;
-  border-radius: 0;
+  border-radius: 5px;
   padding: 0;
   box-sizing: border-box;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -3767,7 +3767,7 @@ section[id],
   height: auto;
   display: block;
   object-fit: contain;
-  border-radius: 0;
+  border-radius: 5px;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -6272,6 +6272,11 @@ section[id],
     gap: 5px !important;
     margin-top: 10px !important;
     width: 100% !important;
+  }
+
+  .award-card,
+  .award-card img {
+    border-radius: 4px !important;
   }
 
   .awards-row-4 + .awards-row-4 {
